@@ -1,0 +1,311 @@
+{
+  "name": "zovo-thrift-idl-viewer",
+  "displayName": "Apache Thrift IDL Inspector",
+  "description": "Inspect *.thrift Apache Thrift IDL files in VS Code: namespace, include, service, method, struct, union, enum and exception explorer, field-ID and required/optional breakdown and static compatibility findings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/thrift-idl-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/thrift-idl-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/thrift-idl-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "thrift",
+    "apache-thrift",
+    "idl",
+    "rpc",
+    "schema",
+    "serialization",
+    "microservices",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-thrift.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-thrift.viewer",
+        "displayName": "Apache Thrift IDL Inspector",
+        "selector": [
+          {
+            "filenamePattern": "*.thrift"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoThrift.openWith",
+        "title": "Open in Apache Thrift IDL Inspector",
+        "category": "Apache Thrift IDL Inspector",
+        "icon": "$(symbol-interface)"
+      },
+      {
+        "command": "zovoThrift.openSample",
+        "title": "Open the Sample Thrift IDL",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.openWalkthrough",
+        "title": "Get Started",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.auditIdl",
+        "title": "Audit Thrift wire-safety and RPC contracts (Pro, 1 free try)",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.diffIdls",
+        "title": "Compare two Apache Thrift IDL files (Pro, 1 free try)",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.exportRpcDocs",
+        "title": "Export Thrift service and method catalog (Pro, 1 free try)",
+        "category": "Apache Thrift IDL Inspector"
+      },
+      {
+        "command": "zovoThrift.zovoPro.auditIdl",
+        "title": "Zovo Pro: Audit Thrift wire-safety and RPC contracts"
+      },
+      {
+        "command": "zovoThrift.zovoPro.diffIdls",
+        "title": "Zovo Pro: Compare two Apache Thrift IDL files"
+      },
+      {
+        "command": "zovoThrift.zovoPro.exportRpcDocs",
+        "title": "Zovo Pro: Export Thrift service and method catalog"
+      },
+      {
+        "command": "zovoThrift.zovoTitle.auditIdl",
+        "title": "Zovo Pro: Audit Thrift wire-safety and RPC contracts"
+      },
+      {
+        "command": "zovoThrift.zovoTitle.diffIdls",
+        "title": "Zovo Pro: Compare two Apache Thrift IDL files"
+      },
+      {
+        "command": "zovoThrift.zovoTitle.exportRpcDocs",
+        "title": "Zovo Pro: Export Thrift service and method catalog"
+      },
+      {
+        "command": "zovoThrift.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoThrift.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoThrift.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoThrift.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoThrift.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoThrift.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoThrift.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoThrift.zovoTitle.auditIdl",
+          "when": "activeCustomEditorId == 'zovo-thrift.viewer' && config.zovoThrift.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoThrift.zovoTitle.diffIdls",
+          "when": "activeCustomEditorId == 'zovo-thrift.viewer' && config.zovoThrift.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoThrift.zovoTitle.exportRpcDocs",
+          "when": "activeCustomEditorId == 'zovo-thrift.viewer' && config.zovoThrift.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoThrift.openWith",
+          "when": "resourceFilename =~ /^.*\\.thrift$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoThrift.zovoPro.auditIdl",
+          "when": "resourceFilename =~ /^.*\\.thrift$/i && !explorerResourceIsFolder && config.zovoThrift.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoThrift.zovoPro.diffIdls",
+          "when": "resourceFilename =~ /^.*\\.thrift$/i && !explorerResourceIsFolder && config.zovoThrift.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoThrift.zovoPro.exportRpcDocs",
+          "when": "resourceFilename =~ /^.*\\.thrift$/i && !explorerResourceIsFolder && config.zovoThrift.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoThrift.auditIdl",
+          "when": "config.zovoThrift.showProTools"
+        },
+        {
+          "command": "zovoThrift.diffIdls",
+          "when": "config.zovoThrift.showProTools"
+        },
+        {
+          "command": "zovoThrift.exportRpcDocs",
+          "when": "config.zovoThrift.showProTools"
+        },
+        {
+          "command": "zovoThrift.zovoPro.auditIdl",
+          "when": "false"
+        },
+        {
+          "command": "zovoThrift.zovoPro.diffIdls",
+          "when": "false"
+        },
+        {
+          "command": "zovoThrift.zovoPro.exportRpcDocs",
+          "when": "false"
+        },
+        {
+          "command": "zovoThrift.zovoTitle.auditIdl",
+          "when": "false"
+        },
+        {
+          "command": "zovoThrift.zovoTitle.diffIdls",
+          "when": "false"
+        },
+        {
+          "command": "zovoThrift.zovoTitle.exportRpcDocs",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Apache Thrift IDL Inspector",
+      "properties": {
+        "zovoThrift.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Apache Thrift IDL Inspector."
+        },
+        "zovoThrift.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Thrift declarations shown on one page."
+        },
+        "zovoThrift.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (wire-safety audit, IDL diff and RPC catalog export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoThrift.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Apache Thrift IDL files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoThrift.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.thriftview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoThrift.start",
+        "title": "Get started with Apache Thrift IDL Inspector",
+        "description": "Inspect *.thrift Apache Thrift IDL files in VS Code: namespace, include, service, method, struct, union, enum and exception explorer, field-ID and required/optional breakdown and static compatibility findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an Apache Thrift IDL file",
+            "description": "Click any *.thrift file in the Explorer, or run Open in Apache Thrift IDL Inspector.\n[Open the sample Thrift IDL](command:zovoThrift.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An Apache Thrift IDL file open in the inspector showing namespaces, services, methods, structs, enums, exceptions, field IDs and static wire-safety findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoThrift.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
